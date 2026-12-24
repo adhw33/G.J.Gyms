@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>G.J Gyms booking timetable</title>
+  <meta name="description" content="Gym booking timetable for G.J Gyms in Mendham, Suffolk.">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fff;
+      --card: #fff;
+      --ink: #2b0a0e;
+      --mute: #76474c;
+      --line: #f0c2c6;
+      --pink: #c8102e;
+      --on: #fff;
+      box-sizing: border-box;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #26070a;
+        --card: #3a0c11;
+        --ink: #fff;
+        --mute: #e8b9bd;
+        --line: #6b1d25;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #26070a;
+      --card: #3a0c11;
+      --ink: #fff;
+      --mute: #e8b9bd;
+      --line: #6b1d25;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.4 Arial, Helvetica, sans-serif;
+    }
+
+    main {
+      max-width: 560px;
+      margin: auto;
+      padding: 20px 16px 40px;
+    }
+
+    h1 {
+      color: var(--pink);
+      font: 700 52px/1 Impact, "Arial Narrow", sans-serif;
+      margin: 0;
+      border-bottom: 8px solid var(--pink);
+      padding-bottom: 8px;
+    }
+
+    h2 {
+      margin: 8px 0 12px;
+    }
+
+    p { margin: 8px 0; color: var(--mute); }
+
+    #days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin: 16px 0;
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 6px;
+      min-height: 44px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: default;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--pink);
+      outline-offset: 2px;
+    }
+
+    #days button {
+      padding: 4px 0;
+      line-height: 1.15;
+    }
+
+    button[aria-pressed="true"] {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: var(--on);
+    }
+
+    input {
+      width: 100%;
+      padding: 0 12px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0;
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    li b {
+      font: 700 26px Impact, "Arial Narrow", sans-serif;
+    }
+
+    li small {
+      display: block;
+      color: var(--mute);
+    }
+
+    li button {
+      min-width: 92px;
+    }
+
+    .go {
+      display: block;
+      text-align: center;
+      padding: 14px;
+      background: var(--pink);
+      color: var(--on);
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back {
+      color: var(--ink);
+      display: inline-block;
+      padding: 10px 0;
+    }
+
+    #msg {
+      min-height: 1.4em;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .gym-visual {
+      min-height: 260px;
+      margin-top: 16px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(135deg, rgba(200, 16, 46, .12), transparent),
+        repeating-linear-gradient(45deg, #4a4a4a 0 12px, #303030 12px 24px);
+      color: #fff;
+      text-align: center;
+    }
+
+    .gym-visual strong {
+      padding: 10px 14px;
+      border: 3px solid #fff;
+      font: 700 30px Impact, "Arial Narrow", sans-serif;
+      letter-spacing: 2px;
+    }
+
+    #where svg {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      fill: var(--ink);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>G.J Gyms</h1>
+    <p>Mendham, Suffolk. Open every day, 7:00 to 17:00.</p>
+
+    <section id="home">
+      <div class="gym-visual" role="img" aria-label="G.J Gyms training area">
+        <strong>G.J GYMS</strong>
+      </div>
+      <p>Train in a quiet session with no more than 2 people booked each hour.</p>
+      <a class="go" href="#book">Book a session</a>
+      <p><a class="back" href="#owners">Meet the owners</a></p>
+      <p><a class="back" href="#location">Find us: location and map</a></p>
+    </section>
+
+    <section id="where" hidden>
+      <p><a class="back" href="#home">Back to home</a></p>
+      <h2>Find us</h2>
+      <p>G.J Gyms, Mendham, Suffolk. Mendham is a village by the River Waveney, on the Norfolk border, near Harleston.</p>
+      <svg viewBox="0 0 360 260" role="img" aria-label="Sketch map showing Mendham south of the River Waveney, southeast of Harleston">
+        <path d="M0 175C60 165 100 150 150 130S250 95 360 75" fill="none" stroke="#4b9fc4" stroke-width="8"/>
+        <path d="M105 75L195 155" stroke="var(--mute)" stroke-width="3" stroke-dasharray="7 5" fill="none"/>
+        <circle cx="105" cy="75" r="7"/>
+        <text x="70" y="58">Harleston</text>
+        <circle cx="195" cy="155" r="11" fill="#c8102e"/>
+        <text x="212" y="162" font-weight="700">Mendham</text>
+        <text x="12" y="24">NORFOLK</text>
+        <text x="12" y="244">SUFFOLK</text>
+        <text x="238" y="80">River Waveney</text>
+        <text x="285" y="24">↑ Norwich</text>
+        <text x="300" y="125">Bungay →</text>
+        <text x="10" y="140">← Diss</text>
+        <text x="255" y="230">Halesworth ↘</text>
+      </svg>
+      <p>Sketch map, not to scale.</p>
+      <a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=Mendham%2C+Suffolk" target="_blank" rel="noopener">Open Mendham in Google Maps</a>
+    </section>
+
+    <section id="owners" hidden>
+      <p><a class="back" href="#home">Back to home</a></p>
+      <h2>Meet the owners</h2>
+      <div class="gym-visual" role="img" aria-label="G.J Gyms owners and their dog">
+        <strong>G.J GYMS OWNERS</strong>
+      </div>
+      <p>The faces behind G.J Gyms in Mendham, with their four-legged friend.</p>
+    </section>
+
+    <div id="book" hidden>
+      <p><a class="back" href="#home">Back to home</a></p>
+      <div id="days"></div>
+      <label for="name">Your name</label>
+      <input id="name" maxlength="40" autocomplete="name">
+      <p id="msg" role="status">Loading bookings…</p>
+      <ul id="slots"></ul>
+      <p>Members who open this timetable can see the data it saves, including names and booked times.</p>
+    </div>
+  </main>
+
+  <script>
+    const GROUPS = [
+      'Quads, calves and glutes',
+      'Chest and triceps',
+      'Back and biceps',
+      'Shoulders and abs',
+      'Hamstrings and glutes',
+      'Full body',
+      'Arms: biceps and triceps',
+      'Chest and back',
+      'Core and lower back',
+      'Cardio and mobility'
+    ];
+    const CAP = 2;
+    const $ = id => document.getElementById(id);
+
+    function key(date) {
+      return date.getFullYear() + '-' +
+        String(date.getMonth() + 1).padStart(2, '0') + '-' +
+        String(date.getDate()).padStart(2, '0');
+    }
+
+    let day = key(new Date());
+    let all = {};
+    let mine = [];
+    let uid = localStorage.getItem('gjgyms-member-id');
+    if (!uid) {
+      uid = 'preview-' + Math.random().toString(36).slice(2);
+      localStorage.setItem('gjgyms-member-id', uid);
+    }
+    let db = null;
+    let ready = false;
+    let busy = false;
+
+    const STORAGE_KEY = 'gjgyms-bookings';
+
+    function readStoredBookings() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        return stored && typeof stored === 'object' ? stored : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveStoredBookings() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+    }
+
+    function say(text) {
+      $('msg').textContent = text;
+    }
+
+    function render() {
+      $('days').replaceChildren(...[...Array(7)].map((_, i) => {
+        const date = new Date();
+        date.setDate(date.getDate() + i);
+        const dateKey = key(date);
+        const button = document.createElement('button');
+        button.innerHTML =
+          date.toLocaleDateString('en-GB', { weekday: 'short' }) +
+          '<br>' + date.getDate();
+        button.setAttribute('aria-pressed', dateKey === day);
+        button.onclick = () => {
+          day = dateKey;
+          render();
+        };
+        return button;
+      }));
+
+      $('slots').replaceChildren(...[...Array(10)].map((_, i) => {
+        const hour = 7 + i;
+        const slot = day + 'T' + hour;
+        const booked = mine.includes(slot);
+        const others = Object.entries(all).filter(([id, member]) =>
+          id !== uid &&
+          Array.isArray(member.slots) &&
+          member.slots.includes(slot)
+        ).length;
+        const left = Math.max(0, CAP - others - (booked ? 1 : 0));
+        const past =
+          new Date(day + 'T' + String(hour).padStart(2, '0') + ':00') <
+          new Date();
+
+        const item = document.createElement('li');
+        const details = document.createElement('div');
+        const button = document.createElement('button');
+
+        details.innerHTML =
+          '<b>' + hour + ':00 to ' + (hour + 1) + ':00</b>' +
+          '<span style="display:block;font-weight:600">' + GROUPS[i] + '</span>' +
+          '<small>' +
+          (past ? 'Started' :
+            booked ? 'You’re booked, ' + left + ' spaces left' :
+            left + ' of ' + CAP + ' spaces left') +
+          '</small>';
+
+        button.textContent = booked ? 'Cancel' : left ? 'Book' : 'Full';
+        button.setAttribute('aria-pressed', String(booked));
+        button.disabled = !ready || busy || past || (!booked && !left);
+        button.onclick = () => toggle(slot, booked);
+
+        item.append(details, button);
+        return item;
+      }));
+    }
+
+    async function toggle(slot, booked) {
+      const name = $('name').value.trim();
+      if (!booked && !name) {
+        say('Enter your name to book.');
+        $('name').focus();
+        return;
+      }
+
+      const today = key(new Date());
+      const next = (booked ? mine.filter(s => s !== slot) : [...mine, slot])
+        .filter(s => s >= today);
+
+      busy = true;
+      render();
+
+      try {
+        all[uid] = {
+          name: name || (all[uid] && all[uid].name) || '',
+          slots: next
+        };
+        saveStoredBookings();
+        mine = next;
+        say(booked ? 'Booking cancelled.' : 'Booked.');
+      } catch {
+        say('That didn’t save. Close the page and open it again.');
+      }
+
+      busy = false;
+      render();
+    }
+
+    function route() {
+      const page = location.hash;
+      $('book').hidden = page !== '#book';
+      $('where').hidden = page !== '#location';
+      $('owners').hidden = page !== '#owners';
+      $('home').hidden = ['#book', '#location', '#owners'].includes(page);
+      scrollTo(0, 0);
+    }
+
+    window.addEventListener('hashchange', route);
+
+    all = readStoredBookings();
+    mine = Array.isArray(all[uid] && all[uid].slots)
+      ? [...all[uid].slots]
+      : [];
+    if (all[uid] && all[uid].name) {
+      $('name').value = all[uid].name;
+    }
+    ready = true;
+    say('Preview: bookings are saved in this browser.');
+    render();
+    route();
+  </script>
+</body>
+</html>
